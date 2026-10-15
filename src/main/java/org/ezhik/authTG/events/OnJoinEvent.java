@@ -16,8 +16,6 @@ import org.ezhik.authTG.captcha.CaptchaTimeoutStore;
 import org.ezhik.authTG.handlers.AuthHandler;
 import org.ezhik.authTG.handlers.Handler;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 public class OnJoinEvent implements Listener {
 
@@ -25,43 +23,6 @@ public class OnJoinEvent implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         Player p = event.getPlayer();
         User user = User.getUser(p.getUniqueId());
-        LocalDateTime date = LocalDateTime.now();
-
-        if (AuthTG.loader.getBanTime(p.getUniqueId()) != null) {
-            if (AuthTG.loader.getBanTime(p.getUniqueId()).equals("0")) {
-                event.joinMessage(null);
-                Handler.kick(
-                        p.getName(),
-                        MessageHelper.legacySection(AuthTG.getMessage("ban", "MC"))
-                                .replace("{REASON}", AuthTG.loader.getBanReason(p.getUniqueId()))
-                                .replace("{TIMEBAN}", "навсегда")
-                                .replace("{TIME}", AuthTG.loader.getBanTimeAdmin(p.getUniqueId()))
-                                .replace("{ADMIN}", AuthTG.loader.getBanAdmin(p.getUniqueId()))
-                );
-                return;
-            }
-
-            LocalDateTime date1 = LocalDateTime.parse(
-                    AuthTG.loader.getBanTime(p.getUniqueId()),
-                    DateTimeFormatter.ofPattern("HH:mm:ss dd.MM.yyyy")
-            );
-
-            if (date.isAfter(date1)) {
-                AuthTG.loader.deleteBan(p.getUniqueId());
-            } else {
-                event.joinMessage(null);
-                Handler.kick(
-                        p.getName(),
-                        MessageHelper.legacySection(AuthTG.getMessage("ban", "MC"))
-                                .replace("{REASON}", AuthTG.loader.getBanReason(p.getUniqueId()))
-                                .replace("{TIMEBAN}", AuthTG.loader.getBanTime(p.getUniqueId()))
-                                .replace("{TIME}", AuthTG.loader.getBanTimeAdmin(p.getUniqueId()))
-                                .replace("{ADMIN}", AuthTG.loader.getBanAdmin(p.getUniqueId()))
-                );
-                return;
-            }
-        }
-
         if (IPManager.isAuthorized(p)) {
             if (AuthTG.isTelegramEnabled() && user != null && user.activetg) {
                 user.sendMessage(
@@ -270,6 +231,7 @@ public class OnJoinEvent implements Listener {
                     AuthTG.getMessage("registertitles2", "MC")
             );
         }
+        org.ezhik.authTG.handlers.PremiumAuthService.detectAndLogin(p, user);
     }
 
     private static String mc(String key, String fallback) {

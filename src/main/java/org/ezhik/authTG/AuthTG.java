@@ -451,6 +451,7 @@ public final class AuthTG extends JavaPlugin {
 
     private void registerCommands() {
         registerCommand("register", new RegisterCMD());
+        registerCommand("premium", new PremiumCMD());
         registerCommand("login", new LoginCMD());
         registerCommand("code", new CodeCMD());
         registerCommand("2fa", new TwoFactorCodeCMD());

@@ -27,9 +27,12 @@ public class CaptchaCMD implements CommandExecutor {
             return true;
         }
 
-        Captcha.openFor(player);
-        MessageHelper.send(player, mc("captchaopened",
-                "<green>Открываем капчу..."));
+        if (Captcha.isTextMode() && args.length > 0) {
+            Captcha.checkText(player, args[0]);
+        } else {
+            Captcha.openFor(player);
+            MessageHelper.send(player, mc("captchaopened", "<green>Открываем капчу..."));
+        }
         return true;
     }
 

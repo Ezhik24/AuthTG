@@ -4,6 +4,8 @@ tg: true
 
 captcha:
   enabled: true
+  # TEXT_MAP - код на карте и ввод /captcha <код>; WOOL - инвентарь с цветной шерстью
+  type: "TEXT_MAP"
   timeoutCaptcha: 3
   openimmediately: true
 vk:
