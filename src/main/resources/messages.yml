@@ -1,3 +1,14 @@
+# Время создания сообщения о входе (в запросе 2FA — время запроса).
+# Заполнители: {LOGIN_DATETIME}, {LOGIN_DATE}, {LOGIN_TIME}.
+# Оформление задавайте вокруг заполнителя в сообщении, а не в формате даты.
+# TG (MarkdownV2): 'Время входа: `{LOGIN_DATETIME}`'
+# MC (MiniMessage): '<gold>Время входа: <white>{LOGIN_DATETIME}</white>'
+login-time:
+  timezone: 'system' # Часовой пояс сервера; можно указать Europe/Moscow или UTC.
+  datetime-format: 'dd.MM.yyyy HH:mm:ss'
+  date-format: 'dd.MM.yyyy'
+  time-format: 'HH:mm:ss'
+
 placeholders: # Подстановки для placeholders EN: Placeholders
   none: 'NONE'
   activetg:
@@ -79,7 +90,7 @@ messages: # Сообщения EN: Messages
     yesbutton: 'Да'
     codemsgactivated: '[Бот] Введите в чате Майнкрафта /code {CODE}'
     friendjoin: '{PLAYER} вошел в игру'
-    joinacc: 'Ваш аккаунт вошел в игру с IP: {IP}'
+    joinacc: 'Ваш аккаунт вошел в игру с IP: {IP}{BR}Время входа: `{LOGIN_DATETIME}`'
     loginaccept: '[Бот@{PLAYER}] На ваш аккаунт кто-то вошел'
     sendmessagetgsuccess: 'Вы успешно отправили сообщение!'
     sendmessagetg: 'Ваш друг {PLAYER} отправил вам сообщение: '

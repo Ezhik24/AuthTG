@@ -25,6 +25,7 @@ import org.ezhik.authTG.usersconfiguration.MySQLLoader;
 import org.ezhik.authTG.usersconfiguration.MySQLPool;
 import org.ezhik.authTG.usersconfiguration.MySQLSchemaMigrator;
 import org.ezhik.authTG.usersconfiguration.YAMLLoader;
+import org.ezhik.authTG.util.LoginTimeFormatter;
 import org.telegram.telegrambots.bots.DefaultBotOptions;
 import org.telegram.telegrambots.meta.TelegramBotsApi;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
@@ -38,6 +39,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.Authenticator;
 import java.net.PasswordAuthentication;
+import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -54,6 +56,7 @@ public final class AuthTG extends JavaPlugin {
     private static AuthTG instance;
     private static String version;
     private static YamlConfiguration messagesConfig;
+    private static volatile LoginTimeFormatter loginTimeFormatter;
 
     public static boolean notRegAndLogin;
     public static boolean authNecessarily;
@@ -556,6 +559,13 @@ public final class AuthTG extends JavaPlugin {
     private void loadMessagesConfiguration() {
         File file = new File(getDataFolder(), "messages.yml");
         messagesConfig = YamlConfiguration.loadConfiguration(file);
+        loginTimeFormatter = new LoginTimeFormatter(
+                messagesConfig.getString("login-time.timezone", "system"),
+                messagesConfig.getString("login-time.datetime-format", "dd.MM.yyyy HH:mm:ss"),
+                messagesConfig.getString("login-time.date-format", "dd.MM.yyyy"),
+                messagesConfig.getString("login-time.time-format", "HH:mm:ss"),
+                warning -> logger.warning("[AuthTG] messages.yml: " + warning)
+        );
     }
 
     public static String getMessage(String path, String channel) {
@@ -564,14 +574,17 @@ public final class AuthTG extends JavaPlugin {
         }
 
         if ("MC".equals(channel) || "CE".equals(channel)) {
-            return messagesConfig.getString("messages.minecraft." + path, "").replace("{BR}", "\n");
+            return loginTimeFormatter.replace(messagesConfig.getString("messages.minecraft." + path, ""),
+                    Instant.now()).replace("{BR}", "\n");
         }
 
         if ("TG".equals(channel)) {
-            return messagesConfig.getString("messages.telegram." + path, "").replace("{BR}", "\n");
+            return loginTimeFormatter.replace(messagesConfig.getString("messages.telegram." + path, ""),
+                    Instant.now()).replace("{BR}", "\n");
         }
         if ("VK".equals(channel)) {
-            return messagesConfig.getString("messages.vk." + path, "").replace("{BR}", "\n");
+            return loginTimeFormatter.replace(messagesConfig.getString("messages.vk." + path, ""),
+                    Instant.now()).replace("{BR}", "\n");
         }
 
         logger.log(Level.SEVERE, "Message path not found, please contact the developer");

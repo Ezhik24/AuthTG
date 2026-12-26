@@ -1,5 +1,5 @@
 name: AuthTG
-version: '3.1'
+version: '3.2'
 main: org.ezhik.authTG.AuthTG
 api-version: '1.19'
 authors: [Ezhik24, ABBAfan, gas333t]

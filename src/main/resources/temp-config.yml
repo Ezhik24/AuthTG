@@ -1,6 +1,7 @@
 # Приветствую! Это конфиг с настройками AuthTG
 # Hi! This is a config with AuthTG settings
 tg: true
+safeGroundOnJoin: true # Спускать Survival/Adventure игрока на безопасную землю при входе
 
 captcha:
   enabled: true

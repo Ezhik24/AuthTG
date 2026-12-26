@@ -15,6 +15,7 @@ import org.ezhik.authTG.captcha.Captcha;
 import org.ezhik.authTG.captcha.CaptchaTimeoutStore;
 import org.ezhik.authTG.handlers.AuthHandler;
 import org.ezhik.authTG.handlers.Handler;
+import org.ezhik.authTG.security.GroundSafety;
 
 
 public class OnJoinEvent implements Listener {
@@ -22,13 +23,15 @@ public class OnJoinEvent implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
         Player p = event.getPlayer();
+        if (AuthTG.getInstance().getConfig().getBoolean("safeGroundOnJoin", true)) {
+            GroundSafety.moveToGroundIfNeeded(p);
+        }
         User user = User.getUser(p.getUniqueId());
         if (IPManager.isAuthorized(p)) {
             if (AuthTG.isTelegramEnabled() && user != null && user.activetg) {
                 user.sendMessage(
                         AuthTG.getMessage("joinacc", "TG")
-                                .replace("{IP}", p.getAddress().getAddress().toString())
-                                .replace("/", "")
+                                .replace("{IP}", p.getAddress().getAddress().getHostAddress())
                 );
             }
             return;

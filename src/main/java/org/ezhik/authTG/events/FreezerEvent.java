@@ -28,7 +28,7 @@ public class FreezerEvent implements Listener {
         freezeplayer.remove(name);
         User user = User.getUser(name);
         if (user != null && user.activetg) {
-            user.sendMessage(AuthTG.getMessage("joinacc", "TG").replace("{IP}", user.player.getAddress().getAddress().toString()).replace("/", ""));
+            user.sendMessage(AuthTG.getMessage("joinacc", "TG").replace("{IP}", user.player.getAddress().getAddress().getHostAddress()));
         }
     }
 
